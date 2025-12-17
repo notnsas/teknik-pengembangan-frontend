@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d1b2a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>FraudShield Mobile</title>
+    <link rel="stylesheet" href="mobile-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <div class="header-left">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FraudShield</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        <p class="header-subtitle">Deteksi Penipuan Cerdas</p>
+    </header>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-page="detect">
+            <i class="fas fa-search"></i>
+            <span>Deteksi</span>
+        </button>
+        <button class="nav-item" data-page="history">
+            <i class="fas fa-history"></i>
+            <span>Riwayat</span>
+        </button>
+        <button class="nav-item" data-page="stats">
+            <i class="fas fa-chart-bar"></i>
+            <span>Statistik</span>
+        </button>
+        <button class="nav-item" data-page="info">
+            <i class="fas fa-info-circle"></i>
+            <span>Info</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="mobile-content">
+        
+        <!-- Page 1: Detect Transaction -->
+        <div class="page active" id="detectPage">
+            <div class="page-inner">
+                <!-- Quick Actions -->
+                <div class="quick-actions-mobile">
+                    <button class="quick-btn-mobile safe" id="quickSafe">
+                        <i class="fas fa-bolt"></i>
+                        <span>Aman</span>
+                    </button>
+                    <button class="quick-btn-mobile danger" id="quickSuspicious">
+                        <i class="fas fa-exclamation"></i>
+                        <span>Mencurigakan</span>
+                    </button>
+                </div>
+
+                <!-- Input Form -->
+                <div class="mobile-card">
+                    <div class="card-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Lokasi Transaksi</h3>
+                    </div>
+                    <select id="location" class="mobile-select">
+                        <option value="jakarta">Jakarta, Indonesia</option>
+                        <option value="bandung">Bandung, Indonesia</option>
+                        <option value="surabaya">Surabaya, Indonesia</option>
+                        <option value="bali">Bali, Indonesia</option>
+                        <option value="singapore">Singapura</option>
+                        <option value="kualalumpur">Kuala Lumpur, Malaysia</option>
+                        <option value="bangkok">Bangkok, Thailand</option>
+                        <option value="tokyo">Tokyo, Jepang</option>
+                        <option value="newyork">New York, USA</option>
+                        <option value="london">London, Inggris</option>
+                        <option value="sydney">Sydney, Australia</option>
+                        <option value="other">Lokasi Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="card-header">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Jumlah Transaksi</h3>
+                    </div>
+                    <div class="amount-display-mobile">
+                        <span class="currency">Rp</span>
+                        <span id="amountValue" class="amount-value">5.000.000</span>
+                    </div>
+                    <input type="range" id="amount" class="mobile-slider" min="10000" max="100000000" step="10000" value="5000000">
+                    <div class="slider-labels">
+                        <span>10K</span>
+                        <span>100M</span>
+                    </div>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="card-header">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Jenis Transaksi</h3>
+                    </div>
+                    <select id="transaction-type" class="mobile-select">
+                        <option value="transfer">Transfer Bank</option>
+                        <option value="payment">Pembayaran Online</option>
+                        <option value="withdrawal">Penarikan Tunai</option>
+                        <option value="purchase">Pembelian Retail</option>
+                        <option value="deposit">Deposit</option>
+                    </select>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="card-header">
+                        <i class="fas fa-clock"></i>
+                        <h3>Waktu Transaksi</h3>
+                    </div>
+                    <select id="time" class="mobile-select">
+                        <option value="normal">Waktu Normal (09:00-18:00)</option>
+                        <option value="evening">Sore (18:00-22:00)</option>
+                        <option value="night">Malam (22:00-06:00)</option>
+                        <option value="weekend">Akhir Pekan</option>
+                    </select>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="analyze-btn-mobile" id="detectBtn">
+                    <i class="fas fa-radar"></i>
+                    <span>Analisis Transaksi</span>
+                </button>
+
+                <!-- Result Section -->
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <div class="result-status" id="resultStatus">
+                        <div class="status-icon-mobile" id="statusIcon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h2 class="status-text-mobile" id="statusText">MENUNGGU</h2>
+                        <p class="status-subtitle" id="statusDetails">Menganalisis...</p>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-header">
+                            <span>Tingkat Kepercayaan</span>
+                            <span class="confidence-percent" id="confidenceValue">0%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="meterFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="risk-section">
+                        <h4><i class="fas fa-list-check"></i> Faktor Risiko</h4>
+                        <ul class="risk-list" id="riskList">
+                            <li>Belum ada analisis</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-section">
+                        <h4><i class="fas fa-lightbulb"></i> Rekomendasi</h4>
+                        <p id="recommendationText">Tunggu hasil analisis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: History -->
+        <div class="page" id="historyPage">
+            <div class="page-inner">
+                <div class="page-header">
+                    <h2><i class="fas fa-history"></i> Riwayat Deteksi</h2>
+                    <button class="export-btn-mobile" id="exportBtn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="filter-chips">
+                    <button class="filter-chip active" data-filter="all">Semua</button>
+                    <button class="filter-chip" data-filter="safe">Aman</button>
+                    <button class="filter-chip" data-filter="warning">Mencurigakan</button>
+                    <button class="filter-chip" data-filter="fraud">Penipuan</button>
+                </div>
+
+                <div class="history-list" id="historyContainer">
+                    <!-- History items will be added here -->
+                </div>
+
+                <div class="no-data" id="noHistory">
+                    <i class="fas fa-inbox"></i>
+                    <p>Belum ada riwayat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Statistics -->
+        <div class="page" id="statsPage">
+            <div class="page-inner">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-bar"></i> Statistik</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card-mobile safe">
+                        <div class="stat-icon-mobile">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value-mobile" id="safeCount">0</div>
+                        <div class="stat-label-mobile">Transaksi Aman</div>
+                    </div>
+
+                    <div class="stat-card-mobile warning">
+                        <div class="stat-icon-mobile">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-value-mobile" id="suspiciousCount">0</div>
+                        <div class="stat-label-mobile">Mencurigakan</div>
+                    </div>
+
+                    <div class="stat-card-mobile fraud">
+                        <div class="stat-icon-mobile">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-value-mobile" id="fraudCount">0</div>
+                        <div class="stat-label-mobile">Penipuan</div>
+                    </div>
+
+                    <div class="stat-card-mobile total">
+                        <div class="stat-icon-mobile">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-value-mobile" id="totalCount">0</div>
+                        <div class="stat-label-mobile">Total Deteksi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Info -->
+        <div class="page" id="infoPage">
+            <div class="page-inner">
+                <div class="page-header">
+                    <h2><i class="fas fa-info-circle"></i> Informasi</h2>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-shield-alt"></i> Tentang FraudShield</h3>
+                    <p>Sistem deteksi penipuan cerdas yang menggunakan machine learning untuk menganalisis pola transaksi mencurigakan.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Tips Keamanan</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check"></i> Verifikasi transaksi besar</li>
+                        <li><i class="fas fa-check"></i> Aktifkan notifikasi</li>
+                        <li><i class="fas fa-check"></i> Gunakan metode terverifikasi</li>
+                        <li><i class="fas fa-check"></i> Waspada transaksi malam</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-cogs"></i> Parameter Deteksi</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Lokasi transaksi</li>
+                        <li><i class="fas fa-money-bill-wave"></i> Jumlah transaksi</li>
+                        <li><i class="fas fa-clock"></i> Waktu transaksi</li>
+                        <li><i class="fas fa-credit-card"></i> Jenis transaksi</li>
+                    </ul>
+                </div>
+
+                <div class="info-card version-card">
+                    <p><strong>Version:</strong> v1.0.0-mobile</p>
+                    <p><strong>Status:</strong> <span class="status-online"><i class="fas fa-circle"></i> Online</span></p>
+                    <p class="disclaimer-mobile">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Hasil deteksi bersifat prediktif dan harus diverifikasi lebih lanjut.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon"></div>
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Menganalisis...</p>
+        </div>
+    </div>
+
+    <script src="mobile-script.js"></script>
+</body>
+</html>
